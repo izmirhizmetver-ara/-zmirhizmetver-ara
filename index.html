@@ -1,1 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İzmir Hizmet Ara-Ver</title>
+<script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+<header class="bg-blue-700 text-white p-4 shadow sticky top-0 z-50">
+<div class="max-w-4xl mx-auto flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="bg-amber-400 text-blue-950 font-black px-2 py-1 rounded">35</span>
+<div><h1 class="font-bold text-base leading-none">İzmir Hizmet Ara-Ver</h1><p class="text-[11px] text-blue-200">30 İlçede Hizmet Pazaryeri</p></div>
+</div>
+<div class="flex gap-1.5">
+<button onclick="tab('m')" id="bm" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-800">Hizmet Ara</button>
+<button onclick="tab('u')" id="bu" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Hizmet Ver</button>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto p-4">
+<section id="sm" class="space-y-5">
+<div class="bg-white p-4 rounded-2xl shadow-sm border space-y-3">
+<h2 class="text-lg font-bold">İzmir'de Ne Hizmeti Arıyorsunuz?</h2>
+<form id="frm" onsubmit="ekle(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<select id="kat" required class="border rounded-xl p-2.5 bg-slate-50 text-sm">
+<option value="">Meslek Seçiniz...</option>
+<option>Tadilat & Boya Badana</option><option>Elektrik & Su Tesisatı</option><option>Ev & Ofis Temizliği</option>
+<option>Evden Eve Nakliyat</option><option>Kombi & Klima Servisi</option><option>Özel Ders & Eğitim</option>
+<option>Oto Tamir & Çekici</option><option>Organizasyon & Fotoğraf</option><option>Hukuk & Mali Müşavirlik</option>
+<option>Diğer Tüm Meslekler</option>
+</select>
+<select id="ilc" required class="border rounded-xl p-2.5 bg-slate-50 text-sm">
+<option>Buca</option><option>Karşıyaka</option><option>Bornova</option><option>Konak</option><option>Bayraklı</option>
+<option>Çiğli</option><option>Gaziemir</option><option>Balçova</option><option>Narlıdere</option><option>Güzelbahçe</option>
+<option>Karabağlar</option><option>Menemen</option><option>Torbalı</option><option>Urla</option><option>Çeşme</option>
+<option>Seferihisar</option><option>Aliağa</option><option>Bergama</option><option>Ödemiş</option><option>Tire</option>
+<option>Foça</option><option>Menderes</option><option>Kemalpaşa</option><option>Dikili</option><option>Selçuk</option>
+<option>Bayındır</option><option>Kiraz</option><option>Beydağ</option><option>Karaburun</option><option>Kınık</option>
+</select>
+<textarea id="ack" rows="2" required placeholder="İhtiyacınızı kısaca yazın (Örn: Buca'da kombi bakımı)" class="md:col-span-2 border rounded-xl p-2.5 bg-slate-50 text-sm"></textarea>
+<input type="text" id="ad" required placeholder="Adınız Soyadınız" class="border rounded-xl p-2.5 bg-slate-50 text-sm">
+<input type="tel" id="tel" required placeholder="Telefon (05XX...)" class="border rounded-xl p-2.5 bg-slate-50 text-sm">
+<button type="submit" class="md:col-span-2 bg-blue-700 text-white font-bold py-3 rounded-xl text-sm">Ücretsiz İlan Oluştur</button>
+</form>
+</div>
+<div><h3 class="font-bold text-sm mb-2">Son İzmir İlanları</h3><div id="lm" class="space-y-3"></div></div>
+</section>
+<section id="su" class="hidden space-y-5">
+<div class="bg-slate-900 text-white p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+<div><span class="text-[10px] bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded">USTA PANELİ</span><h2 class="text-lg font-bold mt-1">Bakiye: <span id="bak" class="text-amber-400">100 TL</span></h2><p class="text-xs text-slate-300">Teklif ücreti: 25 TL</p></div>
+<div class="flex gap-2">
+<button onclick="yukle(100)" class="bg-emerald-600 px-3 py-2 rounded-xl text-xs font-bold">+100 TL Yükle</button>
+<button onclick="yukle(250)" class="bg-amber-500 text-slate-950 px-3 py-2 rounded-xl text-xs font-bold">+250 TL Yükle</button>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white p-3 rounded-xl border">
+<span class="font-bold text-sm">İş Fırsatları</span>
+<select id="fil" onchange="ciz()" class="border rounded-lg p-1.5 text-xs bg-slate-50">
+<option value="TUMU">Tüm İzmir</option><option>Buca</option><option>Karşıyaka</option><option>Bornova</option><option>Konak</option><option>Bayraklı</option><option>Çiğli</option><option>Gaziemir</option>
+</select>
+</div>
+<div id="lu" class="space-y-3"></div>
+</section>
+</main>
+<script>
+let b=Number(localStorage.getItem('iz_b'))||100;
+let d=JSON.parse(localStorage.getItem('iz_d'))||[{id:1,k:"Kombi & Klima Servisi",i:"Buca",a:"Buca Efeler'de kombi sıcak su vermiyor.",ad:"Mehmet K.",t:"05320000001",z:"Bugün",tk:[]},{id:2,k:"Ev & Ofis Temizliği",i:"Karşıyaka",a:"Bostanlı'da 3+1 boş daire temizlenecek.",ad:"Selin A.",t:"05330000002",z:"Bugün",tk:[]}];
+function kay(){localStorage.setItem('iz_b',b);localStorage.setItem('iz_d',JSON.stringify(d));}
+function tab(x){
+document.getElementById('sm').classList.toggle('hidden',x!=='m');
+document.getElementById('su').classList.toggle('hidden',x!=='u');
+document.getElementById('bm').className=x==='m'?"px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-800":"px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white";
+document.getElementById('bu').className=x==='u'?"px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-800":"px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white";
+ciz();
+}
+function ekle(e){e.preventDefault();d.unshift({id:Date.now(),k:kat.value,i:ilc.value,a:ack.value,ad:ad.value,t:tel.value,z:"Az önce",tk:[]});kay();frm.reset();alert("İlan yayınlandı! Hizmet Ver sekmesinden teklif verebilirsiniz.");ciz();}
+function yukle(m){b+=m;kay();ciz();alert(m+" TL yüklendi!");}
+function teklif(id){
+if(b<25)return alert("Yetersiz bakiye! En az 25 TL yükleyin.");
+let f=prompt("Fiyat teklifiniz (Örn: 1500 TL):");if(!f)return;
+let n=prompt("Müşteriye mesajınız:");if(!n)return;
+b-=25;d.find(x=>x.id===id).tk.push({f,n});kay();ciz();alert("Teklif gönderildi! 25 TL düştü, telefon açıldı.");
+}
+function ciz(){
+bak.innerText=b+" TL";
+lm.innerHTML=d.map(x=>`<div class="bg-white p-4 rounded-xl border shadow-sm space-y-2"><div class="flex justify-between"><div><span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded">${x.i}</span> <span class="bg-slate-100 text-xs px-2 py-0.5 rounded">${x.k}</span></div><span class="text-xs text-slate-400">${x.z}</span></div><p class="text-sm font-medium">${x.a}</p><p class="text-xs text-slate-500">İlan Sahibi: ${x.ad}</p>${x.tk.length?`<div class="pt-2 border-t space-y-1">${x.tk.map(t=>`<div class="bg-emerald-50 p-2 rounded text-xs flex justify-between"><span><b>Usta:</b> ${t.n}</span><b class="text-emerald-700">${t.f}</b></div>`).join('')}</div>`:`<p class="text-xs text-amber-600">Henüz teklif yok.</p>`}</div>`).join('');
+let fl=fil.value==="TUMU"?d:d.filter(x=>x.i===fil.value);
+lu.innerHTML=fl.map(x=>`<div class="bg-white p-4 rounded-xl border shadow-sm space-y-2"><div class="flex justify-between"><div><span class="bg-amber-100 text-amber-900 text-xs font-bold px-2 py-0.5 rounded">${x.i}</span> <span class="bg-blue-50 text-blue-800 text-xs px-2 py-0.5 rounded">${x.k}</span></div><span class="text-xs text-slate-400">${x.z}</span></div><p class="text-sm font-medium">${x.a}</p><p class="text-xs text-slate-500">Müşteri: <b>${x.ad}</b> • Tel: <b>${x.tk.length?x.t:'Teklif verince açılır 🔒'}</b></p><button onclick="teklif(${x.id})" class="w-full bg-blue-700 text-white font-bold py-2 rounded-xl text-xs">Teklif Ver (25 TL Kredi)</button></div>`).join('');
+}
+ciz();
+</script>
+</body>
+</html>
 
