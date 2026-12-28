@@ -74,7 +74,8 @@ document.getElementById('su').classList.toggle('hidden',x!=='u');
 document.getElementById('bm').className=x==='m'?"px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-800":"px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white";
 document.getElementById('bu').className=x==='u'?"px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-800":"px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white";
 ciz();}
-function yukle(m){b+=m;kay();ciz();alert(m+" TL yüklendi!");}
+function yukle(m){let ib="TR73 0001 0019 9273 0144 1050 02";navigator.clipboard?.writeText(ib);alert("BANKA HESAP BİLGİLERİ (IBAN Kopyalandı!)\n\nTutar: "+m+" TL\nAlıcı: Vahdettin Ağca\nIBAN: "+ib+"\n\nAçıklamaya adınızı yazıp ödemeyi yaptıktan sonra 'Tamam'a basarak dekontu WhatsApp'tan iletebilirsiniz.");window.location.href='https://' + 'wa.me/' + '905532586654' + '?text=Merhaba, ' + m + ' TL ödeme yaptım, dekontu iletiyorum.';}
+
 function ekle(e){e.preventDefault();d.unshift({id:Date.now(),k:kat.value,i:ilc.value,a:ack.value,ad:ad.value,t:tel.value,tk:[]});kay();ciz();let m="Yeni İlan Talebi:%0A• Hizmet: "+kat.value+"%0A• İlçe: "+ilc.value+"%0A• İhtiyaç: "+ack.value+"%0A• Ad Soyad: "+ad.value+"%0A• Telefon: "+tel.value;window.location.href='https://' + 'wa.me/' + '905532586654' + '?text=' + m;}
   
   
