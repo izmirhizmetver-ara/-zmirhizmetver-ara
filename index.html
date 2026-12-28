@@ -66,7 +66,8 @@
 </main>
 <script>
 let b=Number(localStorage.getItem('iz_b'))||100;
-let d=JSON.parse(localStorage.getItem('iz_d'))||[{id:1,k:"Kombi & Klima Servisi",i:"Buca",a:"Buca Efeler'de kombi sıcak su vermiyor.",ad:"Mehmet K.",t:"05320000001",z:"Bugün",tk:[]},{id:2,k:"Ev & Ofis Temizliği",i:"Karşıyaka",a:"Bostanlı'da 3+1 boş daire temizlenecek.",ad:"Selin A.",t:"05330000002",z:"Bugün",tk:[]}];
+let d=JSON.parse(localStorage.getItem('iz_d'))||[{id:1,k:"Kombi & Klima Servisi",i:"Buca",a:"Buca Efeler'de kombi yıllık bakımı ve petek temizliği yaptırmak istiyorum.",ad:"Mehmet Y.",t:"05320000001",z:"Bugün",tk:[]},{id:2,k:"Evden Eve Nakliyat",i:"Karşıyaka",a:"Karşıyaka Bostanlı'dan Bornova'ya 2+1 asansörlü ev taşıma için fiyat teklifi arıyorum.",ad:"Selin K.",t:"05320000002",z:"Bugün",tk:[]},{id:3,k:"Tadilat & Boya Badana",i:"Bornova",a:"3+1 boş dairenin tavan ve duvar boyası yapılacak, malzeme dahil fiyat rica ediyorum.",ad:"Caner T.",t:"05320000003",z:"Dün",tk:[]},{id:4,k:"Ev & Ofis Temizliği",i:"Konak",a:"Alsancak'ta 120 m2 ofis için haftalık genel temizlik hizmeti alınacaktır.",ad:"Zeynep A.",t:"05320000004",z:"Dün",tk:[]}];
+
 function kay(){localStorage.setItem('iz_b',b);localStorage.setItem('iz_d',JSON.stringify(d));}
 function tab(x){
 document.getElementById('sm').classList.toggle('hidden',x!=='m');
