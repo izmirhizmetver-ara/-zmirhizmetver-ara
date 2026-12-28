@@ -79,19 +79,21 @@ function ekle(e){e.preventDefault();d.unshift({id:Date.now(),k:kat.value,i:ilc.v
   
   
 function teklif(id){
-  
-  if(b<25)return alert("Yetersiz bakiye! En az 25 TL yükleyin.");
+let x=d.find(i=>i.id===id);
 let f=prompt("Fiyat teklifiniz (Örn: 1500 TL):");if(!f)return;
-let n=prompt("Müşteriye mesajınız:");if(!n)return;
-b-=25;d.find(x=>x.id===id).tk.push({f,n});kay();ciz();alert("Teklif gönderildi! 25 TL düştü, telefon açıldı.");
+let n=prompt("Adınız, Mesleğiniz ve Telefonunuz:");if(!n)return;
+x.tk.push({f,n});kay();ciz();
+let m="Yeni Usta Teklifi:%0A• İlan: "+x.k+" ("+x.i+")%0A• Müşteri: "+x.ad+"%0A• Fiyat Teklifi: "+f+"%0A• Usta Bilgisi: "+n;
+window.location.href='https://' + 'wa.me/' + '905532586654' + '?text=' + m;
 }
 function ciz(){
 bak.innerText=b+" TL";
-lm.innerHTML=d.map(x=>`<div class="bg-white p-4 rounded-xl border shadow-sm space-y-2"><div class="flex justify-between"><div><span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded">${x.i}</span> <span class="bg-slate-100 text-xs px-2 py-0.5 rounded">${x.k}</span></div><span class="text-xs text-slate-400">${x.z}</span></div><p class="text-sm font-medium">${x.a}</p><p class="text-xs text-slate-500">İlan Sahibi: ${x.ad}</p>${x.tk.length?`<div class="pt-2 border-t space-y-1">${x.tk.map(t=>`<div class="bg-emerald-50 p-2 rounded text-xs flex justify-between"><span><b>Usta:</b> ${t.n}</span><b class="text-emerald-700">${t.f}</b></div>`).join('')}</div>`:`<p class="text-xs text-amber-600">Henüz teklif yok.</p>`}</div>`).join('');
+lm.innerHTML=d.map(x=>`<div class="bg-white p-4 rounded-xl border shadow-sm space-y-2"><div class="flex justify-between"><div><span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded">${x.i}</span> <span class="bg-slate-100 text-xs px-2 py-0.5 rounded">${x.k}</span></div><span class="text-xs text-slate-400">${x.z||''}</span></div><p class="text-sm font-medium">${x.a}</p><p class="text-xs text-slate-500">İlan Sahibi: ${x.ad}</p>${x.tk.length?`<div class="pt-2 border-t space-y-1">${x.tk.map(t=>`<div class="bg-emerald-50 p-2 rounded text-xs flex justify-between"><span><b>Usta:</b> ${t.n}</span><b class="text-emerald-700">${t.f}</b></div>`).join('')}</div>`:`<p class="text-xs text-amber-600">Henüz teklif yok.</p>`}<button onclick="teklif(${x.id})" class="w-full bg-emerald-600 text-white font-bold py-2 rounded-xl text-xs">💬 Bu İlana Teklif Ver</button></div>`).join('');
 let fl=fil.value==="TUMU"?d:d.filter(x=>x.i===fil.value);
-lu.innerHTML=fl.map(x=>`<div class="bg-white p-4 rounded-xl border shadow-sm space-y-2"><div class="flex justify-between"><div><span class="bg-amber-100 text-amber-900 text-xs font-bold px-2 py-0.5 rounded">${x.i}</span> <span class="bg-blue-50 text-blue-800 text-xs px-2 py-0.5 rounded">${x.k}</span></div><span class="text-xs text-slate-400">${x.z}</span></div><p class="text-sm font-medium">${x.a}</p><p class="text-xs text-slate-500">Müşteri: <b>${x.ad}</b> • Tel: <b>${x.tk.length?x.t:'Teklif verince açılır 🔒'}</b></p><button onclick="teklif(${x.id})" class="w-full bg-blue-700 text-white font-bold py-2 rounded-xl text-xs">Teklif Ver (25 TL Kredi)</button></div>`).join('');
+lu.innerHTML=fl.map(x=>`<div class="bg-white p-4 rounded-xl border shadow-sm space-y-2"><div class="flex justify-between"><div><span class="bg-amber-100 text-amber-900 text-xs font-bold px-2 py-0.5 rounded">${x.i}</span> <span class="bg-blue-50 text-blue-800 text-xs px-2 py-0.5 rounded">${x.k}</span></div><span class="text-xs text-slate-400">${x.z||''}</span></div><p class="text-sm font-medium">${x.a}</p><p class="text-xs text-slate-500">Müşteri: <b>${x.ad}</b> • Tel: <b>${x.tk.length?x.t:'Teklif verince açılır 🔒'}</b></p><button onclick="teklif(${x.id})" class="w-full bg-blue-700 text-white font-bold py-2 rounded-xl text-xs">💬 WhatsApp ile Teklif Ver</button></div>`).join('');
 }
 ciz();
+
 </script>
 <button onclick="window.open('https://' + 'wa.me/' + '905532586654' + '?text=Merhaba,%20bilgi%20almak%20istiyorum.', '_blank')" style="position:fixed; bottom:20px; right:20px; background-color:#25D366; color:white; padding:12px 18px; border:none; border-radius:50px; font-family:sans-serif; font-weight:bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index:1000; cursor:pointer;">💬 WhatsApp Destek</button>
   
