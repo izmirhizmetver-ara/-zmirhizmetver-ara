@@ -73,12 +73,12 @@ document.getElementById('sm').classList.toggle('hidden',x!=='m');
 document.getElementById('su').classList.toggle('hidden',x!=='u');
 document.getElementById('bm').className=x==='m'?"px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-800":"px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white";
 document.getElementById('bu').className=x==='u'?"px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-800":"px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white";
-ciz();
-}
-function ekle(e){e.preventDefault();d.unshift({id:Date.now(),k:kat.value,i:ilc.value,a:ack.value,ad:ad.value,t:tel.value,z:"Az önce",tk:[]});kay();frm.reset();alert("İlan yayınlandı! Hizmet Ver sekmesinden teklif verebilirsiniz.");ciz();}
+ciz();}
 function yukle(m){b+=m;kay();ciz();alert(m+" TL yüklendi!");}
+function ekle(e){e.preventDefault();d.unshift({id:Date.now(),k:kat.value,i:ilc.value,a:ack.value,ad:ad.value,t:tel.value,tk:[]});kay();ciz();let m="Yeni İlan Talebi:%0A• Hizmet: "+kat.value+"%0A• İlçe: "+ilc.value+"%0A• İhtiyaç: "+ack.value+"%0A• Ad Soyad: "+ad.value+"%0A• Telefon: "+tel.value;window.open('https://' + 'wa.me/' + '905532586654' + '?text=' + m, '_blank');}
 function teklif(id){
-if(b<25)return alert("Yetersiz bakiye! En az 25 TL yükleyin.");
+  
+  if(b<25)return alert("Yetersiz bakiye! En az 25 TL yükleyin.");
 let f=prompt("Fiyat teklifiniz (Örn: 1500 TL):");if(!f)return;
 let n=prompt("Müşteriye mesajınız:");if(!n)return;
 b-=25;d.find(x=>x.id===id).tk.push({f,n});kay();ciz();alert("Teklif gönderildi! 25 TL düştü, telefon açıldı.");
